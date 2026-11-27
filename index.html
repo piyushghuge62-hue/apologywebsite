@@ -3,37 +3,198 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gallery</title>
+  <title>I'm So Sorry 💕</title>
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Sacramento&display=swap');
+
     body {
-      font-family: Arial, sans-serif;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffe6ea 0%, #ffe3ed 100%);
+      color: #5a4a42;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
       min-height: 100vh;
       margin: 0;
-      background-color: #f4f4f9;
+      padding: 30px 15px;
+      box-sizing: border-box;
+      overflow-x: hidden;
     }
+
+    h1 {
+      font-family: 'Sacramento', cursive;
+      font-size: 3rem;
+      color: #ff5e7e;
+      margin-bottom: 10px;
+      text-align: center;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+    }
+
+    p.subtitle {
+      font-size: 1rem;
+      color: #88606e;
+      margin-top: 0;
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
     .gallery {
       display: flex;
       gap: 20px;
       flex-wrap: wrap;
       justify-content: center;
-      padding: 20px;
+      max-width: 800px;
+      margin-bottom: 30px;
     }
-    .gallery img {
-      max-width: 100%;
-      height: auto;
-      border-radius: 10px;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+
+    .card {
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(255, 94, 126, 0.15);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px) rotate(1deg);
+    }
+
+    .card img {
+      width: 260px;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 15px;
+      display: block;
+    }
+
+    .interactive-card {
+      background: #ffffff;
+      max-width: 550px;
+      width: 100%;
+      border-radius: 24px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      border: 2px solid #ffccd5;
+    }
+
+    .btn {
+      background: linear-gradient(45deg, #ff758c, #ff7eb3);
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(255, 117, 140, 0.4);
+      transition: all 0.2s ease;
+      outline: none;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(255, 117, 140, 0.6);
+    }
+
+    #apology-message {
+      display: none;
+      margin-top: 25px;
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    .message-box {
+      background: #fff5f7;
+      padding: 20px;
+      border-radius: 16px;
+      border-left: 4px solid #ff5e7e;
+      text-align: left;
+      font-size: 1rem;
+      line-height: 1.7;
+      color: #4a3e3d;
+      margin-bottom: 20px;
+    }
+
+    .action-btns {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .yes-btn {
+      background-color: #4caf50;
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 20px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .yes-btn:hover {
+      background-color: #45a049;
+      transform: scale(1.05);
+    }
+
+    #response-text {
+      font-weight: 600;
+      color: #ff5e7e;
+      margin-top: 15px;
+      font-size: 1.1rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
 <body>
+
+  <h1>I'm Really Sorry 🥺💖</h1>
+  <p class="subtitle">Looking back at our memories means everything to me...</p>
+
   <div class="gallery">
-    <img src="9127.jpg" alt="Image 9127">
-    <img src="9128.jpg" alt="Image 9128">
+    <div class="card">
+      <img src="9127.jpg" alt="Our Memory 1">
+    </div>
+    <div class="card">
+      <img src="9128.jpg" alt="Our Memory 2">
+    </div>
   </div>
+
+  <div class="interactive-card">
+    <button class="btn" onclick="openApology()">Tap here to read my heart 💌</button>
+
+    <div id="apology-message">
+      <div class="message-box">
+        <p>I know I messed up, and I am truly sorry for hurting you. These photos mean so much to me because they remind me of the happiest times with you.</p>
+        <p>I hate knowing I caused you any pain, and I want to make things right. You mean more to me than words can say. 💕</p>
+      </div>
+
+      <p style="font-weight: 600;">Can you forgive me? 🥺</p>
+      
+      <div class="action-btns">
+        <button class="yes-btn" onclick="forgive()">Yes, I forgive you ❤️</button>
+      </div>
+
+      <div id="response-text"></div>
+    </div>
+  </div>
+
+  <script>
+    function openApology() {
+      const msg = document.getElementById("apology-message");
+      msg.style.display = "block";
+    }
+
+    function forgive() {
+      const resp = document.getElementById("response-text");
+      resp.innerHTML = "Thank you so much! You just made my entire world brighter ✨💖😊";
+    }
+  </script>
+
 </body>
 </html>
